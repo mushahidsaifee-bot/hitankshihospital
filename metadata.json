@@ -1,0 +1,6 @@
+{
+  "name": "Care n Cure Hospital",
+  "description": "Care n Cure Hospital in Shanti Park, Mira Road East — open 24 hours for General Medicine and Orthopaedic Consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

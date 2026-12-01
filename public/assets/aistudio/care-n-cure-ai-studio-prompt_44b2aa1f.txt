@@ -1,0 +1,95 @@
+Design and develop a modern, responsive, single-page website for a hospital.
+
+=== 1. TECHNOLOGY (STRICT) ===
+- Use ONLY HTML5, CSS3 and vanilla JavaScript (ES6+).
+- Do NOT use React, Angular, Vue, TypeScript, JSX, Tailwind, Bootstrap, jQuery, animation libraries, npm packages, a server, a Gemini API or any build step.
+- Files: index.html, styles.css, script.js and an assets/ folder.
+- The site must work by opening index.html directly in a browser. Load the script with <script src="script.js" defer></script>.
+- Use semantic HTML5, CSS variables, Flexbox, Grid, clamp() for fluid type, const/let, arrow functions and template literals. Add short comments.
+
+=== 2. BUSINESS DETAILS ===
+Name: Care n Cure Hospital
+Type: Hospital
+Address: B-001, Ground Floor, Arihant CHS Ltd (Arihant Apartment), near Don Bosco School, Shanti Park, Mira Road East, Mira Bhayandar, Maharashtra 401107
+Phone: 091674 61211 (link as tel:+919167461211)
+Hours: Open 24 hours
+Google rating: 4.4 out of 5, from 87 Google reviews
+Directions link: https://www.google.com/maps/search/?api=1&query=Care+n+Cure+Hospital+Shanti+Park+Mira+Road+East
+Map embed (iframe, lazy loaded, with a title): https://www.google.com/maps?q=Care+n+Cure+Hospital,+Shanti+Park,+Mira+Road+East&output=embed
+
+=== 3. CONTENT RULES (VERY IMPORTANT) ===
+- Use only the facts in this prompt. Do NOT invent doctors, qualifications, services, statistics, years of experience, bed counts, awards, insurance partners, prices, email addresses, social links or reviews.
+- Do NOT claim ICU, ambulance, emergency department, cashless insurance or "multispeciality".
+- Where information is missing, show a clearly styled dashed placeholder such as [Add service] and mark it in the HTML with <!-- EDIT -->.
+- Write in simple, warm, reassuring English. No promises of cures and no words like "best" or "No. 1".
+
+=== 4. DESIGN STYLE ===
+Clean, calm, trustworthy and premium healthcare look. Generous white space, rounded corners (16px), soft shadows, subtle gradients, clear hierarchy.
+
+Colours (define as CSS variables):
+--primary: #0F766E (medical teal: buttons, links, icons)
+--navy: #0B2545 (headings, footer)
+--bg: #FFFFFF
+--bg-soft: #F4FAF9 (alternate sections)
+--mint: #E6F7F4 (icon backgrounds, badges)
+--aqua: #5EEAD4 (highlights on navy backgrounds only)
+--emergency: #C62828 (main Call button only)
+--text: #1F2937
+--muted: #4B5563
+--star: #F59E0B (rating stars only)
+
+Fonts (Google Fonts, display=swap):
+- Headings: "Plus Jakarta Sans", weights 600, 700, 800
+- Body, buttons and forms: "Inter", weights 400, 500, 600
+- Body size at least 16px, line height 1.65. Fallback: system-ui, sans-serif.
+
+Logo: text logo "Care n Cure Hospital" with an original inline SVG mark (a heart with a pulse line in teal). Do not use the Red Cross emblem.
+Icons and illustrations: custom inline SVG only. No stock photos of people presented as staff or patients. Use labelled placeholders for real hospital photos.
+
+=== 5. PAGE SECTIONS ===
+1. Sticky header: logo; links (Home, About, Services, Doctors, Reviews, Contact); "Call Now" button; animated hamburger menu on mobile.
+2. Hero: badge "Open 24 Hours"; headline "Caring for your family, day and night"; text "Care n Cure Hospital in Shanti Park, Mira Road East, near Don Bosco School."; buttons "Call 091674 61211", "Book Appointment", "Get Directions"; rating chip "4.4 ★ · 87 Google reviews"; medical SVG illustration with an animated ECG line.
+3. Quick info cards overlapping the hero: Open 24 Hours, Call Us, Our Location, Google Rating.
+4. About: short introduction using only the facts above, plus a hospital photo placeholder.
+5. Services: card grid with "General Medicine" and "Orthopaedic Consultation", plus four [Add service] placeholder cards.
+6. What patients mention: three cards titled "Good doctors and treatment", "Clean, well-maintained hospital" and "Affordable rates", with a note "Based on patient reviews on Google".
+7. Doctors:
+   - Dr. Rakesh Vishwakarma, [Add designation and qualification]
+   - Dr. Govind Baranwal, Orthopaedic Surgeon, M.B.B.S., M.S. (Ortho), [Add visiting hours]
+   Show a small "To be confirmed" tag on both cards, with initials avatars instead of photos.
+8. Reviews: slider showing these three Google reviews EXACTLY as written (do not correct or rewrite them), with name and "Google review" label. Do not add star ratings to individual reviews.
+   - Kavita Sahu: "It is good hospital doctors give good treatment for the patient 😘nice facilities"
+   - JUGESH N DUBEY: "Good staff behebiar Good service Cleen hospital Good treetment"
+   - AJAY JAIN: "Doctor are good well maintained hospital affordable by rates"
+   Add a "View all Google reviews" button using the directions link.
+9. Appointment request form: Name, Mobile number, Department (General Medicine, Orthopaedics, Other), Preferred date, Message (optional).
+   - Validate with JavaScript: required fields, 10-digit Indian mobile starting 6-9, no past dates, friendly inline errors.
+   - In script.js set const WHATSAPP_NUMBER = "919167461211"; // EDIT: confirm this number is on WhatsApp
+   - On submit, open https://wa.me/ with the encoded details pre-filled. Button text: "Send request on WhatsApp". Show: "Your appointment is confirmed only after the hospital replies. For urgent help, please call 091674 61211."
+   - Do not store any patient data. Add a short privacy note asking users not to share sensitive medical details.
+10. FAQ accordion: opening hours (24 hours); location; how to request an appointment; contact number; insurance (answer: "Please call us to confirm insurance and cashless options").
+11. Contact and location: address, phone, hours, map, Directions button.
+12. Footer: logo, quick links, contact details, auto-updating copyright year.
+
+Also add a fixed bottom bar on mobile with Call, Directions and Book buttons, and a back-to-top button that does not overlap it.
+
+=== 6. ANIMATIONS (smooth and gentle) ===
+- Hero content fades up in sequence on page load.
+- ECG heartbeat line draws itself using SVG stroke-dashoffset.
+- Sections and cards reveal on scroll using IntersectionObserver, with small stagger delays.
+- Header becomes compact with a shadow and light blur after scrolling.
+- Navigation highlights the current section.
+- Cards lift slightly on hover; icons scale gently; buttons give press feedback.
+- Soft pulse ring on the Call button.
+- Review slider with arrows, dots, swipe, and autoplay that pauses on hover or focus and has a pause button.
+- Smooth accordion and mobile menu transitions; smooth scrolling.
+- Animate mainly transform and opacity, 200-600ms. Respect prefers-reduced-motion by turning off motion and autoplay.
+- All content must stay visible if JavaScript fails.
+
+=== 7. QUALITY ===
+- Mobile first. Test at 360px, 768px, 1024px and 1440px with no horizontal scrolling.
+- Accessibility (WCAG AA): good contrast, visible focus states, skip link, form labels, aria-expanded on menu and accordion, keyboard support, tap targets at least 44px.
+- Performance: lightweight code, lazy loading, no unnecessary files.
+- SEO: title "Care n Cure Hospital, Mira Road East | Open 24 Hours"; meta description; Open Graph tags; SVG favicon; one h1; JSON-LD schema.org "Hospital" with name, address, telephone and 24-hour opening hours. Do not add review or aggregateRating markup.
+
+Deliver the complete code for every file. No "rest of the code here" shortcuts.
